@@ -10,7 +10,6 @@ from BBDown_GUI.UI.ui_qrcode import Ui_Form_QRcode
 from BBDown_GUI.tool import get_workdir, get_bbdowndir, resource_path
 
 workdir = get_workdir()
-bbdowndir = get_bbdowndir()
 
 class workthread(QThread):
     signal = pyqtSignal(str)
@@ -32,9 +31,10 @@ class workthread(QThread):
                 self.signal.emit("未获取到信息")
 
 class FormLogin(QMainWindow, Ui_Form_QRcode):
-    def __init__(self, arg):
+    def __init__(self, arg, bbdown_path=None):
         super(FormLogin, self).__init__()
         self.arg = arg
+        self.bbdown = bbdown_path or get_bbdowndir()
         self.setupUi(self)
         icon = QIcon()
         icon.addPixmap(QPixmap(resource_path("./UI/favicon.ico")), QIcon.Normal, QIcon.Off)
@@ -44,7 +44,7 @@ class FormLogin(QMainWindow, Ui_Form_QRcode):
             os.remove(os.path.join(workdir, "BBDown.data"))
         if (arg == "logintv") and (os.path.exists(os.path.join(workdir, "BBDownTV.data"))):
             os.remove(os.path.join(workdir, "BBDownTV.data"))
-        subprocess.Popen(f'"{bbdowndir}" {self.arg}', shell=True)
+        subprocess.Popen(f'"{self.bbdown}" {self.arg}', shell=True)
         self.execute()
     def execute(self):
         self.work = workthread(self.arg)

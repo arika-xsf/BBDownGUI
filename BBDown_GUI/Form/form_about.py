@@ -5,8 +5,8 @@ from BBDown_GUI.tool import resource_path
 from BBDown_GUI.UI.ui_about import Ui_Form_about
 
 class FormAbout(QMainWindow, Ui_Form_about):
-    def __init__(self):
-        super(FormAbout, self).__init__()
+    def __init__(self, parent=None):
+        super(FormAbout, self).__init__(parent)
         self.setupUi(self)
         icon = QIcon()
         icon.addPixmap(QPixmap(resource_path("./UI/favicon.ico")), QIcon.Normal, QIcon.Off)

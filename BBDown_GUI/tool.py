@@ -9,9 +9,28 @@ def get_workdir():
         workdir = os.path.dirname(os.path.abspath(__file__))
     return workdir
 
+_bbdown_override = None
+
+def default_bbdowndir():
+    return os.path.join(get_workdir(), "BBDown.exe")
+
+def set_bbdowndir(path):
+    """记录用户在界面上选择的自定义 BBDown.exe 路径；为空或等于默认路径时清除。"""
+    global _bbdown_override
+    path = (path or "").strip().strip('"')
+    if not path:
+        _bbdown_override = None
+        return
+    try:
+        same = os.path.normcase(os.path.abspath(path)) == os.path.normcase(os.path.abspath(default_bbdowndir()))
+    except Exception:
+        same = False
+    _bbdown_override = None if same else path
+
 def get_bbdowndir():
-    bbdowndir = os.path.join(get_workdir(), "BBDown.exe")
-    return bbdowndir
+    if _bbdown_override:
+        return _bbdown_override
+    return default_bbdowndir()
 
 # 显示图标
 # 单文件打包引入外部资源
