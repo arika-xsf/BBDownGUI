@@ -41,6 +41,18 @@ def resource_path(relative_path):
         base_path = get_workdir()
     return os.path.join(base_path, relative_path)
 
+def decode_bytes(data):
+    """按常见编码顺序解码子进程字节输出，避免 GBK/UTF-8 混用时崩溃。"""
+    if not data:
+        return ""
+    for enc in ("utf-8", "gbk", "mbcs"):
+        try:
+            return data.decode(enc)
+        except (UnicodeDecodeError, LookupError):
+            continue
+    return data.decode("utf-8", errors="replace")
+
+
 def log(message=''):
     t = time.time()
-    return f'[{time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(t))}.{int(t * 1000) % 1000}] - {message}'
+    return f'[{time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(t))}.{int(t * 1000) % 1000:03d}] - {message}'

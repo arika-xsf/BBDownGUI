@@ -127,6 +127,7 @@ def profile_from_help(text):
     """由 --help 文本构造 Profile。文本无效时返回未知 Profile。"""
     if not text or not text.strip():
         return Profile()
+    text = re.sub(r"\x1b\[[0-9;]*m", "", text)
     ver = parse_version(text)
     opts = parse_options(text)
     cmds = parse_commands(text)

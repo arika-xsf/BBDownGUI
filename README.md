@@ -1,15 +1,22 @@
 # BBDown_GUI
 BBDown的图形化版本 - 哔哩哔哩(B站)视频下载、音频下载、字幕下载 - bilibili video download
 
-> **本版 v1.2.0**（适配 BBDown 1.7 系列并兼容 1.6.3，改版：arika-xsf）
-> 配套浏览：原版仓库 https://github.com/1299172402/BBDown_GUI ｜ 本版仓库 https://github.com/arika-xsf/BBDown_GUI
+> **本版 v1.2.1**（适配 BBDown 1.7 系列并兼容 1.6.3，改版：arika-xsf）
+> 配套浏览：原版仓库 https://github.com/1299172402/BBDown_GUI ｜ 本版仓库 https://github.com/arika-xsf/BBDownGUI
 
-## 本版特性（v1.2.0）
+## v1.2.1 更新
+
+- 改进日志解码、增量显示和任务窗口关闭流程。
+- 统一登录工作目录，增加登录超时提示。
+- 异步探测 BBDown 能力，支持解析带 ANSI 颜色的帮助文本。
+- 改进参数传递、配置读写和输入校验。
+
+## 本版特性（v1.2.1）
 
 原 BBDown 的 GUI [1299172402/BBDown_GUI](https://github.com/1299172402/BBDown_GUI) 已经 3 年多没有更新了，[nilaoda/BBDown](https://github.com/nilaoda/BBDown) 停更后，社区维护的 [aliveranme/BBDown](https://github.com/aliveranme/BBDown) 也已经更新到了 1.7.x 版本，有了诸多变动。特此在原 BBDown_GUI 基础上更新，适配新 BBDown 并兼容老版。
 
 - **发布包不捆绑 `BBDown.exe`**：BBDown 更新频繁，请自行下载后放到 `BBDown_GUI.exe` 同目录（或在界面“浏览”选择）；未放置时界面会明确提示
-- **不绑定单一 BBDown 版本**：启动时读取 `BBDown.exe --help` 获取版本号与选项/子命令能力
+- **不绑定单一 BBDown 版本**：需要时在后台读取 `BBDown.exe --help` 获取版本号与选项/子命令能力
   - 社区维护版 **1.7 全系列**（1.7.0 ~ 1.7.13，1.7.13 已实测）与 1.6.4 ~ 1.6.22：按该版本 `--help` 实际列出的选项/子命令自动适配
   - 原版 **1.6.3**（已实测）：简易模式完整可用；高级选项里它不支持的 1.7 新功能会自动忽略并提示
 - **统一使用各版本通用的长选项**：`--use-tv-api / --use-app-api / --use-intl-api`、`--only-show-info`、`--interactive`、`--download-danmaku` 等（顺带修复旧 GUI 的 `-intl` 在 1.7.13 上不能启用国际端的问题）
@@ -41,13 +48,14 @@ BBDown的图形化版本 - 哔哩哔哩(B站)视频下载、音频下载、字�
 
 ## 下载
 
-### 从 [Releases](https://github.com/arika-xsf/BBDown_GUI/releases) 中下载使用 [![img](https://img.shields.io/github/v/release/arika-xsf/BBDown_GUI?label=%E7%89%88%E6%9C%AC)](https://github.com/arika-xsf/BBDown_GUI/releases)
+### 从 [Releases](https://github.com/arika-xsf/BBDownGUI/releases) 中下载使用 [![img](https://img.shields.io/github/v/release/arika-xsf/BBDownGUI?label=%E7%89%88%E6%9C%AC)](https://github.com/arika-xsf/BBDownGUI/releases)
 
-预打包好的二进制文件，包括
+Windows x64 发布包包含
 - BBDown - GUI（`BBDown_GUI.exe`）
 - FFmpeg（混流）
 - aria2c 1.37.0（可选下载器）
-- mp4decrypt 1.4 + device.wvd（DRM 解密用）
+- mp4decrypt + device.wvd（沿用 v1.2.0 发布包中的组件）
+- aria2 和 mp4decrypt 的许可文件
 
 不含 `BBDown.exe` 本体，请从 [aliveranme/BBDown](https://github.com/aliveranme/BBDown/releases)（1.7 系列，推荐）或 [nilaoda/BBDown](https://github.com/nilaoda/BBDown/releases)（1.6.3）自行下载后放到同目录。
 
